@@ -1,4 +1,5 @@
 import mongoose , {Schema} from "mongoose";
+import bcrypt from "bcrypt";
 
 const userSchema = new Schema(
     {
@@ -68,5 +69,15 @@ const userSchema = new Schema(
         timestamps: true
     }
 );
+
+// 1. Encrypt password before saving
+userSchema.pre("save", async function (next) {
+    // If password field hasn't been modified, skip hashing
+    if (!this.isModified("password")) return next();
+
+    // Hash the password with 10 rounds of salt
+    this.password = await bcrypt.hash(this.password, 10);
+    next();
+});
 
 export const User = mongoose.model("User", userSchema);
