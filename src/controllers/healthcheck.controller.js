@@ -1,14 +1,23 @@
 import { ApiResponse } from "../utils/api-response.js";
+import { asyncHandler } from "../utils/async-handler.js";
 
-export const healthcheck = (req,res) => {
-     try {
-        res
-          .status(200)
-          .json(new ApiResponse(200, {message:"Server is running"}));
+// export const healthcheck = (req,res) => {
+//      try {
+//         res
+//           .status(200)
+//           .json(new ApiResponse(200, {message:"Server is running"}));
 
-     } catch (error) {
+//      } catch (error) {
         
-     }
-}
+//      }
+// }
 
 // export default not working here.
+
+const healthcheck = asyncHandler(async (req , res)=> {
+        res
+          .status(200)
+          .json(new ApiResponse(200, {message:"Server is still running"}));
+});
+
+export {healthcheck}
