@@ -80,4 +80,10 @@ userSchema.pre("save", async function (next) {
     next();
 });
 
+// 2. Add a custom method to compare passwords
+userSchema.methods.isPasswordCorrect = async function (password) {
+    // Returns true if password matches, false if not
+    return await bcrypt.compare(password, this.password);
+};
+
 export const User = mongoose.model("User", userSchema);
