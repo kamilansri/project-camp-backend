@@ -73,13 +73,12 @@ const userSchema = new Schema(
 );
 
 // 1. Encrypt password before saving
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () { 
     // If password field hasn't been modified, skip hashing
-    if (!this.isModified("password")) return next();
+    if (!this.isModified("password")) return ;
 
     // Hash the password with 10 rounds of salt
     this.password = await bcrypt.hash(this.password, 10);
-    next();
 });
 
 // 2. Add a custom method to compare passwords
