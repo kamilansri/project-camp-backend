@@ -134,6 +134,9 @@ Base URL: `/api/v1`
 
 1. **Clone the repository**
    ```bash
-   git clone [https://github.com/yourusername/project-camp-backend.git](https://github.com/yourusername/project-camp-backend.git)
+   git clone https://github.com/kamilansri/project-camp-backend.git
+   ```
+2. **Change the directory**
+   ```bash
    cd project-camp-backend
    
